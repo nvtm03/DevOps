@@ -50,3 +50,16 @@ docker compose up -d --build
 - Интерфейс Airflow: `http://localhost:8080`
 - Spark Master UI: `http://localhost:4040`
 - Spark Worker UI: `http://localhost:8081`
+
+## Результаты работы
+
+1. Успешный запуск DAG `my_dag` в Airflow
+
+   ![](imgs/image1.png)
+
+   ![](imgs/image2.png)
+
+2. Удачное выполнение Spark-приложения
+
+   ![](imgs/image3.png)
+   ![](imgs/image4.png)
