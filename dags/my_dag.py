@@ -1,8 +1,11 @@
 from airflow import DAG
-from airflow.decorators import task
+from airflow.providers.apache.spark.operators.spark_submit import SparkSubmitOperator
 from datetime import datetime
-import random
+from airflow.decorators import task
 
+@task
+def after_spark():
+    print("Spark job finished successfully")
 
 with DAG(
     dag_id='my_dag',
@@ -10,20 +13,11 @@ with DAG(
     schedule_interval=None,
     catchup=False
 ) as dag:
-    
-    @task
-    def make_sample():
-        return random.sample(range(10_000), 42)
-    
+    spark_task = SparkSubmitOperator(
+        task_id='my_spark_task',
+        application='/opt/airflow/spark/square_sum_job.py',
+        conn_id='my_spark'
+    )
 
-    @task
-    def squaring_sample(sample):
-        return [x ** 2 for x in sample]
-    
-    @task
-    def sum_squared_sample(squared_sample):
-        return sum(squared_sample)
-    
-    sample = make_sample()
-    squared_sample = squaring_sample(sample)
-    result = sum_squared_sample(squared_sample)
+    after_spark_task = after_spark()
+    spark_task >> after_spark_task
